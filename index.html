@@ -1,0 +1,3195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CORVEXA | Cornelius Chidubem</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#02040a;
+    color:#fff;
+}
+
+button,a{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    text-decoration:none;
+}
+
+.page{
+    display:none;
+    min-height:100vh;
+}
+
+.page.active{
+    display:block;
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:15px 5%;
+    background:rgba(3,7,18,.96);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:900;
+    color:#00e5ff;
+}
+
+.logo span{
+    color:#fff;
+}
+
+nav ul{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    list-style:none;
+}
+
+nav a{
+    color:#fff;
+    font-size:13px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#00e5ff;
+}
+
+.back{
+    background:#00e5ff12;
+    border:1px solid #00e5ff;
+    color:#00e5ff;
+    padding:9px 14px;
+    border-radius:7px;
+}
+
+.btn{
+    display:inline-block;
+    padding:13px 20px;
+    border-radius:8px;
+    border:1px solid currentColor;
+    background:transparent;
+    color:#00e5ff;
+    font-weight:bold;
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.btn.main{
+    background:linear-gradient(135deg,#00e5ff,#38bdf8);
+    color:#021018;
+    border:none;
+    box-shadow:0 10px 30px rgba(0,229,255,.18);
+}
+
+.btn.main:hover{
+    box-shadow:0 15px 40px rgba(0,229,255,.3);
+}
+
+footer{
+    padding:30px;
+    text-align:center;
+    background:#03050a;
+    color:#68758a;
+}
+
+
+/* =====================================================
+   PORTFOLIO
+===================================================== */
+
+#homePage{
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 10% 15%,rgba(0,229,255,.18),transparent 25%),
+        radial-gradient(circle at 90% 20%,rgba(124,58,237,.22),transparent 28%),
+        radial-gradient(circle at 50% 100%,rgba(37,99,235,.18),transparent 35%),
+        linear-gradient(135deg,#02040a,#07111f 45%,#09051a);
+}
+
+#homePage::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-image:
+        linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);
+    background-size:55px 55px;
+}
+
+#homePage::after{
+    content:"";
+    position:absolute;
+    width:430px;
+    height:430px;
+    right:-180px;
+    top:130px;
+    border-radius:50%;
+    background:rgba(0,229,255,.08);
+    filter:blur(90px);
+    pointer-events:none;
+}
+
+.hero{
+    min-height:92vh;
+    padding:80px 7%;
+    display:flex;
+    align-items:center;
+    position:relative;
+    z-index:1;
+}
+
+.hero-inner{
+    width:100%;
+    max-width:1100px;
+    margin:auto;
+}
+
+.badge{
+    display:inline-block;
+    padding:9px 15px;
+    border:1px solid #00e5ff55;
+    border-radius:30px;
+    color:#00e5ff;
+    letter-spacing:2px;
+    font-size:11px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:clamp(50px,9vw,100px);
+    line-height:.9;
+    letter-spacing:-5px;
+}
+
+.cyan{
+    color:#00e5ff;
+    text-shadow:0 0 25px rgba(0,229,255,.35);
+}
+
+.hero p{
+    max-width:720px;
+    margin-top:28px;
+    color:#a8b4c7;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:28px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-top:40px;
+    padding:15px 20px;
+    width:max-content;
+    max-width:100%;
+    border-radius:15px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.09);
+    backdrop-filter:blur(15px);
+}
+
+.profile img{
+    width:95px;
+    height:95px;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid #00e5ff;
+    box-shadow:0 0 30px rgba(0,229,255,.2);
+    background:#102030;
+}
+
+.standard{
+    padding:90px 7%;
+    position:relative;
+    z-index:1;
+}
+
+#portfolioProjects{
+    background:
+        radial-gradient(circle at 15% 20%,rgba(0,229,255,.08),transparent 25%),
+        radial-gradient(circle at 85% 80%,rgba(124,58,237,.10),transparent 30%),
+        linear-gradient(135deg,#030711,#081323 50%,#090615);
+}
+
+#portfolioAbout{
+    background:
+        radial-gradient(circle at 80% 15%,rgba(37,99,235,.12),transparent 28%),
+        radial-gradient(circle at 20% 90%,rgba(0,229,255,.08),transparent 25%),
+        linear-gradient(135deg,#050812,#0b1424,#0b0718);
+}
+
+#portfolioContact{
+    text-align:center;
+    background:
+        radial-gradient(circle at center,rgba(0,229,255,.13),transparent 25%),
+        linear-gradient(135deg,#02040a,#07111e,#0b0617);
+}
+
+.heading{
+    text-align:center;
+    max-width:750px;
+    margin:0 auto 40px;
+}
+
+.heading small{
+    color:#00e5ff;
+    letter-spacing:3px;
+}
+
+.heading h2{
+    font-size:43px;
+    margin:10px 0;
+    background:linear-gradient(90deg,#fff,#b9f7ff,#c4b5fd);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.heading p{
+    color:#8592a8;
+    line-height:1.7;
+}
+
+.cards{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.card{
+    padding:27px;
+    min-height:290px;
+    border-radius:18px;
+    background:linear-gradient(145deg,rgba(18,29,48,.92),rgba(5,10,19,.96));
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 15px 45px rgba(0,0,0,.28);
+    backdrop-filter:blur(15px);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:rgba(0,229,255,.55);
+}
+
+.card .icon{
+    font-size:45px;
+    margin-bottom:18px;
+}
+
+.card h3{
+    font-size:21px;
+}
+
+.card p{
+    color:#7f8ca1;
+    line-height:1.6;
+    font-size:14px;
+    margin:12px 0 20px;
+}
+
+.card button{
+    width:100%;
+    padding:11px;
+    border-radius:7px;
+    background:#00e5ff10;
+    color:#00e5ff;
+    border:1px solid #00e5ff;
+}
+
+.about-grid{
+    max-width:1050px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.about-box{
+    padding:30px;
+    border-radius:15px;
+    background:#0b101b;
+    border:1px solid #ffffff10;
+}
+
+.about-box h3{
+    color:#00e5ff;
+    margin-bottom:12px;
+}
+
+.about-box p{
+    color:#8996aa;
+    line-height:1.8;
+}
+
+
+/* =====================================================PERSONAL WEBSITE
+===================================================== */
+
+.personal{
+    color:#172033;
+    background:linear-gradient(135deg,#e8f8ff,#dbeafe,#f5f3ff);
+}
+
+.personalhero{
+    color:#fff;
+    background:
+        radial-gradient(circle at 80% 20%,#22d3ee55,transparent 30%),
+        linear-gradient(135deg,#082f49,#075985,#312e81);
+}
+
+.personal .subsection:nth-child(even){
+    background:#e9eef7;
+}
+
+
+/* =====================================================
+   SCHOOL WEBSITE
+===================================================== */
+
+.school{
+    color:#173326;
+    background:linear-gradient(135deg,#f1f8f3,#e8f3ec,#f5faf6);
+}
+
+.schoolhero{
+    color:#fff;
+    background:
+        radial-gradient(circle at 85% 25%,#facc1540,transparent 25%),
+        linear-gradient(135deg,#022c22,#065f46,#047857);
+}
+
+.schoolgold{
+    color:#ffd447;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.school .subsection:nth-child(even){
+    background:#e6f0e8;
+}
+
+.school .subcard{
+    background:#fff;
+    border:1px solid #d5e3d8;
+}
+
+.school .subcard h3{
+    color:#07532f;
+}
+
+
+/* =====================================================
+   BUSINESS WEBSITE
+===================================================== */
+
+.business{
+    color:#211827;
+    background:linear-gradient(135deg,#f8f5ff,#eee8ff,#f9f7ff);
+}
+
+.businesshero{
+    color:#fff;
+    background:
+        radial-gradient(circle at 80% 20%,#d946ef35,transparent 28%),
+        radial-gradient(circle at 20% 80%,#7c3aed35,transparent 30%),
+        linear-gradient(135deg,#090016,#1e1035,#35105a);
+}
+
+.businesspurple{
+    color:#d99cff;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.business .subsection:nth-child(even){
+    background:#ebe7f0;
+}
+
+
+/* =====================================================
+   SUB-WEBSITE
+===================================================== */
+
+.subhero{
+    min-height:530px;
+    padding:80px 7%;
+    display:flex;
+    align-items:center;
+}
+
+.subinner{
+    max-width:1100px;
+    width:100%;
+    margin:auto;
+}
+
+.subhero h1{
+    font-size:clamp(45px,7vw,80px);
+    line-height:.95;
+}
+
+.subhero p{
+    max-width:700px;
+    line-height:1.8;
+    margin-top:25px;
+    opacity:.82;
+}
+
+.subsection{
+    padding:80px 7%;
+}
+
+.subsection>h2{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:35px;
+}
+
+.subcards{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.subcard{
+    padding:28px;
+    border-radius:16px;
+    background:#fff;
+}
+
+.subcard h3{
+    margin-bottom:12px;
+}
+
+.subcard p{
+    line-height:1.7;
+    opacity:.75;
+}
+
+
+/* =====================================================
+   SCHOOL EXTRA SECTIONS
+===================================================== */
+
+.school-banner{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    max-width:1050px;
+    margin:-45px auto 0;
+    position:relative;
+    z-index:5;
+}
+
+.school-stat{
+    padding:25px;
+    text-align:center;
+    background:#fff;
+    border-right:1px solid #d9e6dd;
+    box-shadow:0 8px 25px #163c2715;
+}
+
+.school-stat strong{
+    display:block;
+    font-size:25px;
+    color:#075f3c;
+}
+
+.school-stat span{
+    font-size:12px;
+    color:#64756b;
+}
+
+.timeline{
+    max-width:850px;
+    margin:auto;
+}
+
+.step{
+    display:flex;
+    gap:20px;
+    margin:20px 0;
+    padding:22px;
+    border-radius:13px;
+    background:#fff;
+    border-left:5px solid #087f50;
+}
+
+.step-number{
+    min-width:42px;
+    height:42px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:#087f50;
+    color:#fff;
+    font-weight:bold;
+}
+
+.news{
+    max-width:1050px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.news-card{
+    background:#fff;
+    border-radius:14px;
+    padding:25px;
+    border:1px solid #d8e3dc;
+}
+
+.news-date{
+    color:#087f50;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.news-card h3{
+    margin:10px 0;
+}
+
+.news-card p{
+    color:#68766d;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.faq{
+    max-width:850px;
+    margin:auto;
+}
+
+details{
+    background:#fff;
+    margin:10px 0;
+    padding:18px 20px;
+    border-radius:10px;
+    border:1px solid #d6e2da;
+}
+
+summary{
+    cursor:pointer;
+    font-weight:bold;
+    color:#07532f;
+}
+
+.gallery{
+    max-width:1050px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.gallery div{
+    height:150px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font-size:40px;
+    background:linear-gradient(135deg,#075f3c,#0b8c5b);
+    color:#fff;
+}
+
+
+/* =====================================================
+   BUSINESS EXTRA
+===================================================== */
+
+.process{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:8px;
+}
+
+.process div{
+    padding:18px 8px;
+    text-align:center;
+    border-radius:10px;
+    background:#fff;
+    border:1px solid #ded4e8;
+}
+
+.process strong{
+    display:block;
+    color:#7134a3;
+    margin-bottom:8px;
+}
+
+.process span{
+    font-size:11px;
+    color:#777;
+}
+
+.price-grid{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.price{
+    background:#fff;
+    border-radius:16px;
+    padding:30px;
+    border:1px solid #ddd3e6;
+}
+
+.price.featured{
+    border:2px solid #7134a3;
+    transform:scale(1.03);
+}
+
+.price h3{
+    color:#7134a3;
+}
+
+.price ul{
+    list-style:none;
+    margin:20px 0;
+}
+
+.price li{
+    padding:8px 0;
+    color:#666;
+    border-bottom:1px solid #eee;
+}
+
+.testimonials{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.quote{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    border:1px solid #ddd3e6;
+}
+
+.quote p{
+    line-height:1.7;
+    color:#666;
+}
+
+.quote strong{
+    display:block;
+    margin-top:15px;
+    color:#7134a3;
+}
+
+
+/* =====================================================
+   STREET RACER
+===================================================== */
+
+.game{
+    padding:45px 4%;
+    background:
+        radial-gradient(circle at 50% 0%,#00e5ff18,transparent 30%),
+        radial-gradient(circle at 100% 100%,#7c3aed18,transparent 30%),
+        linear-gradient(135deg,#010409,#06111c,#09051a);
+}
+
+.game-wrap{
+    max-width:900px;
+    margin:auto;
+    padding:22px;
+    border:1px solid #00e5ff22;
+    border-radius:20px;
+    background:#08121eee;
+    box-shadow:0 20px 60px #0008;
+}
+
+.game-title{
+    text-align:center;
+    color:#00e5ff;
+    font-size:40px;
+}
+
+.game-desc{
+    text-align:center;
+    color:#718096;
+    margin:8px 0 20px;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+}
+
+.stat{
+    background:#101827;
+    border:1px solid #ffffff12;
+    border-radius:8px;
+    padding:10px 17px;
+}
+
+.stat span{
+    color:#00e5ff;
+    font-weight:bold;
+}
+
+#gameCanvas{
+    display:block;
+    width:100%;
+    height:auto;
+    background:#294526;
+    border:2px solid #00e5ff;
+    border-radius:12px;
+    touch-action:none;
+}
+
+.gamebuttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:15px 0;
+}
+
+.gamebuttons button,
+.control{
+    padding:12px 18px;
+    border-radius:8px;
+    background:#101b2d;
+    color:#fff;
+    border:1px solid #00e5ff;
+    font-weight:bold;
+}
+
+.controls{
+    max-width:230px;
+    margin:20px auto;
+}
+
+.control-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:8px;
+}
+
+.control{
+    width:65px;
+    height:55px;
+    padding:0;
+    font-size:20px;
+}
+
+.control:active{
+    background:#00e5ff;
+    color:#001018;
+}
+
+
+/* =====================================================
+   FLOATING WHATSAPP
+===================================================== */
+
+.whatsapp-float{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#25D366;
+    color:white;
+    font-size:30px;
+    box-shadow:0 8px 30px rgba(0,0,0,.35);
+    z-index:9999;
+    transition:.25s;
+}
+
+.whatsapp-float:hover{
+    transform:scale(1.1);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:900px){
+
+    .cards{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .subcards,
+    .news,
+    .testimonials{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .process{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .price-grid{
+        grid-template-columns:1fr;
+    }
+
+    .price.featured{
+        transform:none;
+    }
+
+    .school-banner{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .gallery{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:650px){
+
+    nav{
+        flex-direction:column;
+    }
+
+    nav ul{
+        justify-content:center;
+        gap:9px;
+    }
+
+    .hero{
+        padding:65px 6%;
+    }
+
+    .hero h1{
+        letter-spacing:-3px;
+    }
+
+    .cards,
+    .about-grid,
+    .subcards,
+    .news,
+    .testimonials{
+        grid-template-columns:1fr;
+    }
+
+    .school-banner{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .process{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .gallery{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .profile{
+        width:100%;
+    }
+
+    .profile img{
+        width:70px;
+        height:70px;
+    }
+
+    .game-title{
+        font-size:29px;
+    }
+
+    .whatsapp-float{
+        width:56px;
+        height:56px;
+        right:16px;
+        bottom:16px;
+        font-size:27px;
+    }
+}
+
+</style>
+</head>
+<img src="image.jpg" alt="My Picture" width="200"height="250">
+<body>
+
+
+<!-- =====================================================
+   MAIN PORTFOLIO
+===================================================== -->
+
+<div id="homePage" class="page active">
+
+<nav>
+
+<div class="logo">
+CORVEXA<span>.</span>
+</div>
+
+<ul>
+<li><a href="#portfolioHome">Home</a></li>
+<li><a href="#portfolioProjects">Projects</a></li>
+<li><a href="#portfolioAbout">About</a></li>
+<li><a href="#portfolioContact">Contact</a></li>
+</ul>
+
+</nav>
+
+
+<section class="hero" id="portfolioHome">
+
+<div class="hero-inner">
+
+<span class="badge">
+CORVEXA DIGITAL UNIVERSE
+</span>
+
+<h1>
+IMAGINE.<br>
+<span class="cyan">CREATE.</span><br>
+IMPACT.
+</h1>
+
+<p>
+Welcome to the digital portfolio of
+<strong>Cornelius Chidubem</strong>.
+Explore my personal website, school platform,
+business website and interactive Street Racer.
+</p>
+
+
+<div class="buttons">
+
+<button class="btn main"
+onclick="showPage('schoolPage')">
+🏫 EXPLORE SCHOOL
+</button>
+
+<button class="btn"
+onclick="showPage('businessPage')">
+💼 EXPLORE BUSINESS
+</button>
+
+<button class="btn"
+onclick="showPage('gamePage');resetGame()">
+🏎️ PLAY STREET RACER
+</button>
+
+</div>
+
+
+<div class="profile">
+
+<img src="my-picture.jpg"
+alt="Cornelius Chidubem"
+onerror="this.style.display='none'">
+
+<div>
+<h3>Cornelius Chidubem</h3>
+<p>Programmer • Student • Creator</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="standard" id="portfolioProjects">
+
+<div class="heading">
+
+<small>
+COMMAND CENTER
+</small>
+
+<h2>
+My Digital Projects
+</h2>
+
+<p>
+Different ideas. Different experiences.
+One digital portfolio.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+
+<div class="icon">👤</div>
+
+<h3>Personal Website</h3>
+
+<p>
+A digital identity showcasing my journey,
+skills, goals and projects.
+</p>
+
+<button onclick="showPage('personalPage')">
+OPEN WEBSITE →
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🏫</div>
+
+<h3>School Website</h3>
+
+<p>
+A complete educational website concept
+for Holy Rosary Secondary School, Nsukka.
+</p>
+
+<button onclick="showPage('schoolPage')">
+OPEN WEBSITE →
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">💼</div>
+
+<h3>Corvexa Business</h3>
+
+<p>
+A professional technology and digital
+solutions business concept.
+</p>
+
+<button onclick="showPage('businessPage')">
+OPEN WEBSITE →
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🏎️</div>
+
+<h3>Street Racer</h3>
+
+<p>
+An interactive browser racing game
+powered by JavaScript.
+</p>
+
+<button onclick="showPage('gamePage');resetGame()">
+PLAY GAME →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="standard" id="portfolioAbout">
+
+<div class="heading">
+
+<small>
+THE CREATOR
+</small>
+
+<h2>
+About Cornelius
+</h2>
+
+</div>
+
+
+<div class="about-grid">
+
+<div class="about-box">
+
+<h3>💻 Programmer</h3>
+
+<p>
+I enjoy creating websites, interactive
+experiences and digital projects using
+programming and creative thinking.
+</p>
+
+</div>
+
+
+<div class="about-box">
+
+<h3>📚 Student</h3>
+
+<p>
+Learning is an important part of my journey.
+I continue to explore technology and develop
+new skills.
+</p>
+
+</div>
+
+
+<div class="about-box">
+
+<h3>👑 Leadership</h3>
+
+<p>
+I have experienced student leadership
+responsibilities, including senior prefect
+and head boy roles.
+</p>
+
+</div>
+
+
+<div class="about-box">
+
+<h3>🚀 Vision</h3>
+
+<p>
+My goal is to create useful things,
+keep improving and make a positive
+impact through technology.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="standard" id="portfolioContact">
+
+<div class="heading">
+
+<small>
+CONTACT
+</small>
+
+<h2>
+Let's Connect
+</h2>
+
+<p>
+Have a question, project idea or enquiry?
+Contact me directly on WhatsApp.
+</p>
+
+</div>
+
+<a
+class="btn main"
+href="https://wa.me/2347026158630?text=Hello%20Cornelius%2C%20I%20visited%20your%20portfolio%20and%20I%20would%20like%20to%20make%20an%20enquiry."
+target="_blank">
+
+💬 CONTACT ME ON WHATSAPP
+
+</a>
+
+</section>
+
+
+<footer>
+© 2026 CORVEXA • Cornelius Chidubem
+</footer>
+
+</div>
+
+
+
+<!-- =====================================================
+   PERSONAL WEBSITE
+===================================================== -->
+
+<div id="personalPage" class="page personal">
+
+<nav>
+
+<div class="logo">
+CORNELIUS<span>.</span>
+</div>
+
+<ul>
+<li><a href="#personalHome">Home</a></li>
+<li><a href="#personalAbout">About</a></li>
+<li><a href="#personalSkills">Skills</a></li>
+<li><a href="#personalProjects">Projects</a></li>
+</ul>
+
+<button class="back" onclick="showPage('homePage')">
+← Portfolio
+</button>
+
+</nav>
+
+
+<section id="personalHome"
+class="subhero personalhero">
+
+<div class="subinner">
+
+<h1>
+I Turn Ideas<br>
+Into Digital Experiences.
+</h1>
+
+<p>
+I am Cornelius Chidubem —
+programmer, student and creator.
+</p>
+
+<br>
+
+<a class="btn main"
+href="#personalAbout">
+DISCOVER MORE
+</a>
+
+</div>
+
+</section>
+
+
+<section id="personalAbout" class="subsection">
+
+<h2>Who I Am</h2>
+
+<div class="subcards">
+
+<div class="subcard">
+<h3>💻 Programmer</h3>
+<p>
+I build interactive digital experiences
+and explore the possibilities of web technology.
+</p>
+</div>
+
+<div class="subcard">
+<h3>📚 Student</h3>
+<p>
+Education and continuous learning are part
+of my development as a technology creator.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🚀 Creator</h3>
+<p>
+I enjoy turning ideas and imagination
+into working digital projects.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="personalSkills" class="subsection">
+
+<h2>Skills & Interests</h2>
+
+<div class="subcards">
+
+<div class="subcard">
+<h3>HTML</h3>
+<p>Building structured web pages.</p>
+</div>
+
+<div class="subcard">
+<h3>CSS</h3>
+<p>Creating responsive modern designs.</p>
+</div>
+
+<div class="subcard">
+<h3>JavaScript</h3>
+<p>Adding interaction and game functionality.</p>
+</div>
+
+<div class="subcard">
+<h3>Problem Solving</h3>
+<p>Thinking creatively about digital challenges.</p>
+</div>
+
+<div class="subcard">
+<h3>Leadership</h3>
+<p>Learning responsibility and teamwork.</p>
+</div>
+
+<div class="subcard">
+<h3>Innovation</h3>
+<p>Exploring ideas that become useful projects.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="personalProjects" class="subsection">
+
+<h2>Featured Work</h2>
+
+<div class="subcards">
+
+<div class="subcard">
+
+<h3>🏫 School Website</h3>
+
+<p>
+Educational website concept.
+</p>
+
+<br>
+
+<button class="btn"
+onclick="showPage('schoolPage')">
+OPEN
+</button>
+
+</div>
+
+
+<div class="subcard">
+
+<h3>💼 Corvexa</h3>
+
+<p>
+Technology business concept.
+</p>
+
+<br>
+
+<button class="btn"
+onclick="showPage('businessPage')">
+OPEN
+</button>
+
+</div>
+
+
+<div class="subcard">
+
+<h3>🏎️ Street Racer</h3>
+
+<p>
+JavaScript browser racing game.
+</p>
+
+<br>
+
+<button class="btn"
+onclick="showPage('gamePage');resetGame()">
+PLAY
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="subsection" style="text-align:center">
+
+<h2>Contact Me</h2>
+
+<a
+class="btn main"
+href="https://wa.me/2347026158630?text=Hello%20Cornelius%2C%20I%20visited%20your%20personal%20website."
+target="_blank">
+
+💬 WHATSAPP ME
+
+</a>
+
+</section>
+
+
+<footer>
+© 2026 Cornelius Chidubem
+</footer>
+
+</div>
+
+
+
+<!-- =====================================================
+   SCHOOL WEBSITE
+===================================================== -->
+
+<div id="schoolPage" class="page school">
+
+<nav>
+
+<div style="font-size:20px;font-weight:900">
+HOLY ROSARY
+</div>
+
+<ul>
+<li><a href="#schoolHome">Home</a></li>
+<li><a href="#schoolAbout">About</a></li>
+<li><a href="#academics">Academics</a></li>
+<li><a href="#admissions">Admissions</a></li>
+<li><a href="#studentLife">Student Life</a></li>
+<li><a href="#schoolNews">News</a></li>
+<li><a href="#schoolContact">Contact</a></li>
+</ul>
+
+<button class="back" onclick="showPage('homePage')">
+← Portfolio
+</button>
+
+</nav>
+
+
+<section id="schoolHome" class="subhero schoolhero">
+
+<div class="subinner">
+
+<div class="schoolgold">
+HOLY ROSARY SECONDARY SCHOOL
+</div>
+
+<h1>
+Knowledge.<br>
+Character.<br>
+Excellence.
+</h1>
+
+<p>
+Welcome to the digital school platform for
+Holy Rosary Secondary School, Nsukka.
+Explore academics, admissions, student life,
+facilities, news and school activities.
+</p>
+
+<br>
+
+<a class="btn main" href="#admissions">
+EXPLORE ADMISSIONS
+</a>
+
+</div>
+
+</section>
+
+
+<div class="school-banner">
+
+<div class="school-stat">
+<strong>JSS</strong>
+<span>Junior Secondary</span>
+</div>
+
+<div class="school-stat">
+<strong>SSS</strong>
+<span>Senior Secondary</span>
+</div>
+
+<div class="school-stat">
+<strong>ICT</strong>
+<span>Digital Learning</span>
+</div>
+
+<div class="school-stat">
+<strong>2026</strong>
+<span>Academic Session</span>
+</div>
+
+</div>
+
+
+<section id="schoolAbout" class="subsection">
+
+<h2>About Our School</h2>
+
+<div class="subcards">
+
+<div class="subcard">
+<h3>Our Mission</h3>
+<p>
+To provide an environment that encourages
+academic growth, discipline, character development,
+creativity and responsible citizenship.
+</p>
+</div>
+
+<div class="subcard">
+<h3>Our Vision</h3>
+<p>
+To develop confident, knowledgeable and responsible
+young people prepared for further education and life.
+</p>
+</div>
+
+<div class="subcard">
+<h3>Our Values</h3>
+<p>
+Integrity, discipline, respect, excellence,
+service, teamwork and continuous learning.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="academics" class="subsection">
+
+<h2>Academics</h2>
+
+<div class="subcards">
+
+<div class="subcard">
+<h3>📘 Junior Secondary</h3>
+<p>
+A broad foundation in mathematics, sciences,
+languages, technology, social studies and creative subjects.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🎓 Senior Secondary</h3>
+<p>
+Senior-level education designed to prepare students
+for examinations, further education and careers.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🔬 Science</h3>
+<p>
+Physics, Chemistry, Biology and practical
+scientific learning.
+</p>
+</div>
+
+<div class="subcard">
+<h3>📖 Arts & Humanities</h3>
+<p>
+Subjects that develop communication, creativity,
+critical thinking and cultural awareness.
+</p>
+</div>
+
+<div class="subcard">
+<h3>💼 Commercial</h3>
+<p>
+Business-related learning including accounting,
+economics and entrepreneurship concepts.
+</p>
+</div>
+
+<div class="subcard">
+<h3>💻 ICT</h3>
+<p>
+Computer studies, digital literacy and responsible
+use of modern technology.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="subsection">
+
+<h2>Learning Resources</h2>
+
+<div class="subcards">
+
+<div class="subcard">
+<h3>📚 Library</h3>
+<p>
+A learning environment for reading,
+research and independent study.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🧪 Laboratories</h3>
+<p>
+Practical learning spaces for scientific exploration.
+</p>
+</div>
+
+<div class="subcard">
+<h3>💻 Computer Centre</h3>
+<p>
+Digital learning and computer-based
+educational activities.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="admissions" class="subsection">
+
+<h2>Admissions</h2>
+
+<div class="timeline">
+
+<div class="step">
+<div class="step-number">1</div>
+<div>
+<h3>Make an Enquiry</h3>
+<p>
+Contact the school to learn about admission
+requirements and available classes.
+</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">2</div>
+<div>
+<h3>Submit Application</h3>
+<p>
+Complete the appropriate application process
+and provide the required information.
+</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">3</div>
+<div>
+<h3>Assessment</h3>
+<p>
+Applicants may participate in an appropriate
+academic assessment or interview.
+</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">4</div>
+<div>
+<h3>Admission Decision</h3>
+<p>
+Successful applicants receive further information
+about enrolment and school procedures.
+</p>
+</div>
+</div>
+
+</div>
+
+<br><br>
+
+<div style="text-align:center">
+
+<a
+class="btn"
+href="https://wa.me/2347026158630?text=Hello%2C%20I%20would%20like%20to%20make%20a%20school%20admission%20enquiry."
+target="_blank">
+
+📱 ADMISSION WHATSAPP
+
+</a>
+
+</div>
+
+</section>
+
+
+<section id="studentLife" class="subsection">
+
+<h2>Student Life</h2>
+
+<div class="subcards">
+
+<div class="subcard">
+<h3>⚽ Sports</h3>
+<p>
+Football, athletics and recreational activities
+that encourage teamwork.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🎭 Drama & Culture</h3>
+<p>
+Creative activities that encourage confidence,
+expression and cultural appreciation.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🗣️ Debate</h3>
+<p>
+Activities designed to develop communication,
+research and critical thinking.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🔬 Science Activities</h3>
+<p>
+Opportunities for students to explore
+scientific ideas through practical projects.
+</p>
+</div>
+
+<div class="subcard">
+<h3>👑 Leadership</h3>
+<p>
+Activities that develop responsibility,
+teamwork and leadership.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🌍 Community</h3>
+<p>
+Activities encouraging respect, cooperation
+and service.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="subsection">
+
+<h2>Facilities</h2>
+
+<div class="gallery">
+
+<div>📚</div>
+<div>🧪</div>
+<div>💻</div>
+<div>🏫</div>
+<div>⚽</div>
+<div>🎭</div>
+<div>📝</div>
+<div>🌳</div>
+
+</div>
+
+</section>
+
+
+<section id="schoolNews" class="subsection">
+
+<h2>School News & Updates</h2>
+
+<div class="news">
+
+<div class="news-card">
+
+<div class="news-date">
+ACADEMIC UPDATE
+</div>
+
+<h3>New Academic Session</h3>
+
+<p>
+Students and families can use the digital platform
+to access important school information and updates.
+</p>
+
+</div>
+
+
+<div class="news-card">
+
+<div class="news-date">
+STUDENT LIFE
+</div>
+
+<h3>Clubs & Activities</h3>
+
+<p>
+Students are encouraged to participate in activities
+that develop creativity, teamwork and leadership.
+</p>
+
+</div>
+
+
+<div class="news-card">
+
+<div class="news-date">
+DIGITAL LEARNING
+</div>
+
+<h3>Technology in Education</h3>
+
+<p>
+Digital skills continue to play an important role
+in modern education.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="subsection">
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq">
+
+<details>
+<summary>How can I make an admission enquiry?</summary>
+<p>
+Use the admission WhatsApp button to start a conversation.
+</p>
+</details>
+
+<details>
+<summary>Which levels does the school website cover?</summary>
+<p>
+The platform presents information for Junior and Senior Secondary education.
+</p>
+</details>
+
+<details>
+<summary>Does the school have digital learning?</summary>
+<p>
+The website includes ICT and digital-learning information.
+</p>
+</details>
+
+<details>
+<summary>Can parents contact the school?</summary>
+<p>
+Yes. A WhatsApp enquiry option is available.
+</p>
+</details>
+
+</div>
+
+</section>
+
+
+<section id="schoolContact"
+class="subsection"
+style="text-align:center">
+
+<h2>Contact School</h2>
+
+<p style="max-width:650px;margin:0 auto 25px;line-height:1.8">
+
+For this project, enquiries can be directed
+through the WhatsApp contact provided.
+
+</p>
+
+<a
+class="btn"
+href="https://wa.me/2347026158630?text=Hello%2C%20I%20would%20like%20to%20contact%20the%20school."
+target="_blank">
+
+💬 SCHOOL WHATSAPP
+
+</a>
+
+</section>
+
+
+<footer>
+Holy Rosary Secondary School • Nsukka
+</footer>
+
+</div>
+
+
+
+<!-- =====================================================
+   BUSINESS WEBSITE
+===================================================== -->
+
+<div id="businessPage" class="page business">
+
+<nav>
+
+<div class="logo">
+CORVEXA<span>.</span>
+</div>
+
+<ul>
+<li><a href="#businessHome">Home</a></li>
+<li><a href="#businessAbout">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#process">Process</a></li>
+<li><a href="#businessProjects">Projects</a></li>
+<li><a href="#businessContact">Contact</a></li>
+</ul>
+
+<button class="back" onclick="showPage('homePage')">
+← Portfolio
+</button>
+
+</nav>
+
+
+<section id="businessHome" class="subhero businesshero">
+
+<div class="subinner">
+
+<div class="businesspurple">
+CORVEXA DIGITAL SOLUTIONS
+</div>
+
+<h1>
+Ideas Into<br>
+Digital Reality.
+</h1>
+
+<p>
+We transform ideas into creative websites,
+interactive experiences and digital solutions.
+</p>
+
+<br>
+
+<a class="btn main" href="#services">
+EXPLORE SERVICES
+</a>
+
+</div>
+
+</section>
+
+
+<section id="businessAbout" class="subsection">
+
+<h2>About Corvexa</h2>
+
+<div class="subcards">
+
+<div class="subcard">
+<h3>💡 Innovation</h3>
+<p>
+We explore new ways to turn ideas into
+useful digital experiences.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🎨 Creativity</h3>
+<p>
+Technology becomes more powerful when combined
+with creative thinking and design.
+</p>
+</div>
+
+<div class="subcard">
+<h3>⚡ Quality</h3>
+<p>
+Our philosophy focuses on usability,
+responsiveness and improvement.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="services" class="subsection">
+
+<h2>Our Services</h2>
+
+<div class="subcards">
+
+<div class="subcard">
+<h3>🌐 Website Development</h3>
+<p>
+Modern responsive websites for individuals,
+organizations and businesses.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🎨 Web Design</h3>
+<p>
+Clean and attractive interfaces designed
+around the purpose of each project.
+</p>
+</div>
+
+<div class="subcard">
+<h3>⚙️ Interactive Systems</h3>
+<p>
+JavaScript-powered websites and interactive
+browser experiences.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🏫 School Platforms</h3>
+<p>
+Educational websites featuring academics,
+admissions, news and student information.
+</p>
+</div>
+
+<div class="subcard">
+<h3>💼 Business Websites</h3>
+<p>
+Professional online platforms for brands,
+organizations and entrepreneurs.
+</p>
+</div>
+
+<div class="subcard">
+<h3>🎮 Interactive Games</h3>
+<p>
+Browser games and creative digital experiences.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="process" class="subsection">
+
+<h2>How We Work</h2>
+
+<div class="process">
+
+<div>
+<strong>01</strong>
+<span>DISCOVER</span>
+</div>
+
+<div>
+<strong>02</strong>
+<span>PLAN</span>
+</div>
+
+<div>
+<strong>03</strong>
+<span>DESIGN</span>
+</div>
+
+<div>
+<strong>04</strong>
+<span>BUILD</span>
+</div>
+
+<div>
+<strong>05</strong>
+<span>TEST</span>
+</div>
+
+<div>
+<strong>06</strong>
+<span>LAUNCH</span>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="subsection">
+
+<h2>Solutions</h2>
+
+<div class="price-grid">
+
+<div class="price">
+
+<h3>STARTER</h3>
+
+<p>For simple digital ideas.</p>
+
+<ul>
+<li>Responsive website</li>
+<li>Modern design</li>
+<li>Basic interaction</li>
+<li>Contact section</li>
+</ul>
+
+<a
+class="btn"
+href="https://wa.me/2347026158630?text=Hello%20Corvexa%2C%20I%20am%20interested%20in%20the%20Starter%20solution."
+target="_blank">
+
+CONTACT
+
+</a>
+
+</div>
+
+
+<div class="price featured">
+
+<h3>PROFESSIONAL</h3>
+
+<p>For richer digital experiences.</p>
+
+<ul>
+<li>Multi-section website</li>
+<li>Interactive features</li>
+<li>Responsive design</li>
+<li>Project integration</li>
+</ul>
+
+<a
+class="btn"
+href="https://wa.me/2347026158630?text=Hello%20Corvexa%2C%20I%20am%20interested%20in%20the%20Professional%20solution."
+target="_blank">
+
+CONTACT
+
+</a>
+
+</div>
+
+
+<div class="price">
+
+<h3>CREATIVE</h3>
+
+<p>For ambitious concepts.</p>
+
+<ul>
+<li>Custom experience</li>
+<li>Interactive systems</li>
+<li>Creative presentation</li>
+<li>Future expansion</li>
+</ul>
+
+<a
+class="btn"
+href="https://wa.me/2347026158630?text=Hello%20Corvexa%2C%20I%20am%20interested%20in%20the%20Creative%20solution."
+target="_blank">
+
+CONTACT
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="businessProjects" class="subsection">
+
+<h2>Featured Projects</h2>
+
+<div class="subcards">
+
+<div class="subcard">
+
+<h3>🏫 School Digital Platform</h3>
+
+<p>
+A complete educational website concept.
+</p>
+
+<br>
+
+<button class="btn"
+onclick="showPage('schoolPage')">
+VIEW
+</button>
+
+</div>
+
+
+<div class="subcard">
+
+<h3>👤 Personal Portfolio</h3>
+
+<p>
+A digital identity website.
+</p>
+
+<br>
+
+<button class="btn"
+onclick="showPage('personalPage')">
+VIEW
+</button>
+
+</div>
+
+
+<div class="subcard">
+
+<h3>🏎️ Street Racer</h3>
+
+<p>
+A playable browser game.
+</p>
+
+<br>
+
+<button class="btn"
+onclick="showPage('gamePage');resetGame()">
+PLAY
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="subsection">
+
+<h2>Our Philosophy</h2>
+
+<div class="testimonials">
+
+<div class="quote">
+<p>
+"Every great digital product begins with an idea."
+</p>
+<strong>— CORVEXA</strong>
+</div>
+
+<div class="quote">
+<p>
+"Good technology should be useful,
+understandable and enjoyable."
+</p>
+<strong>— DIGITAL PRINCIPLE</strong>
+</div>
+
+<div class="quote">
+<p>
+"Learn. Build. Improve. Create impact."
+</p>
+<strong>— CORVEXA VISION</strong>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="businessContact"
+class="subsection"
+style="text-align:center">
+
+<h2>Start a Project</h2>
+
+<p style="max-width:650px;margin:0 auto 25px;line-height:1.8;color:#666">
+
+Have a website idea, school platform or
+interactive project? Start the conversation
+through WhatsApp.
+
+</p>
+
+<a
+class="btn"
+href="https://wa.me/2347026158630?text=Hello%20Corvexa%2C%20I%20would%20like%20to%20discuss%20a%20digital%20project."
+target="_blank">
+
+💬 START PROJECT ON WHATSAPP
+
+</a>
+
+</section>
+
+
+<footer>
+© 2026 CORVEXA DIGITAL SOLUTIONS
+</footer>
+
+</div>
+
+
+
+<!-- =====================================================
+   STREET RACER
+===================================================== -->
+
+<div id="gamePage" class="page game">
+
+<div class="game-wrap">
+
+<button class="btn"
+onclick="showPage('homePage')">
+← BACK TO PORTFOLIO
+</button>
+
+<br><br>
+
+<h1 class="game-title">
+🏎️ CORVEXA STREET RACER
+</h1>
+
+<p class="game-desc">
+Dodge traffic, survive the road and beat your best score.
+</p>
+
+
+<div class="stats">
+
+<div class="stat">
+SCORE:
+<span id="score">0</span>
+</div>
+
+<div class="stat">
+BEST:
+<span id="best">0</span>
+</div>
+
+<div class="stat">
+SPEED:
+<span id="speedText">5</span>
+</div>
+
+</div>
+
+
+<canvas
+id="gameCanvas"
+width="800"
+height="500">
+</canvas>
+
+
+<div class="gamebuttons">
+
+<button onclick="startGame()">
+▶ START
+</button>
+
+<button onclick="resetGame()">
+↻ RESTART
+</button>
+
+<button onclick="pauseGame()">
+Ⅱ PAUSE
+</button>
+
+</div>
+
+
+<p style="text-align:center;color:#718096">
+Keyboard: ← → ↑ ↓
+</p>
+
+
+<div class="controls">
+
+<div class="control-row">
+
+<button class="control"
+onpointerdown="press('up')"
+onpointerup="releaseKey('up')"
+onpointerleave="releaseKey('up')">
+▲
+</button>
+
+</div>
+
+
+<div class="control-row">
+
+<button class="control"
+onpointerdown="press('left')"
+onpointerup="releaseKey('left')"
+onpointerleave="releaseKey('left')">
+◀
+</button>
+
+<button class="control"
+onpointerdown="press('down')"
+onpointerup="releaseKey('down')"
+onpointerleave="releaseKey('down')">
+▼
+</button>
+
+<button class="control"
+onpointerdown="press('right')"
+onpointerup="releaseKey('right')"
+onpointerleave="releaseKey('right')">
+▶
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
+   FLOATING WHATSAPP
+===================================================== -->
+
+<a
+class="whatsapp-float"
+href="https://wa.me/2347026158630?text=Hello%20Cornelius%2C%20I%20would%20like%20to%20contact%20you."
+target="_blank"
+aria-label="Contact on WhatsApp">
+
+💬
+
+</a>
+
+
+
+<!-- =====================================================
+   JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* =====================================================
+PAGE SYSTEM
+===================================================== */
+
+function showPage(id){
+
+    document.querySelectorAll(".page").forEach(function(page){
+        page.classList.remove("active");
+    });
+
+    const selected=document.getElementById(id);
+
+    if(selected){
+        selected.classList.add("active");
+    }
+
+    window.scrollTo(0,0);
+
+    if(id==="gamePage"){
+        drawGame();
+    }else{
+        stopGame();
+    }
+}
+
+
+/* =====================================================
+GAME
+===================================================== */
+
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+
+let gameRunning=false;
+let gamePaused=false;
+let gameOver=false;
+let animationFrame;
+
+let score=0;
+
+let best=Number(
+    localStorage.getItem("corvexaBest") || 0
+);
+
+let speed=5;
+let spawnTimer=0;
+let roadLine=0;
+
+const keys={
+    left:false,
+    right:false,
+    up:false,
+    down:false
+};
+
+let player={
+    x:375,
+    y:390,
+    w:50,
+    h:80
+};
+
+let enemies=[];
+
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",function(e){
+
+    if(e.key==="ArrowLeft"){
+        keys.left=true;
+        e.preventDefault();
+    }
+
+    if(e.key==="ArrowRight"){
+        keys.right=true;
+        e.preventDefault();
+    }
+
+    if(e.key==="ArrowUp"){
+        keys.up=true;
+        e.preventDefault();
+    }
+
+    if(e.key==="ArrowDown"){
+        keys.down=true;
+        e.preventDefault();
+    }
+
+});
+
+
+document.addEventListener("keyup",function(e){
+
+    if(e.key==="ArrowLeft") keys.left=false;
+    if(e.key==="ArrowRight") keys.right=false;
+    if(e.key==="ArrowUp") keys.up=false;
+    if(e.key==="ArrowDown") keys.down=false;
+
+});
+
+
+/* TOUCH */
+
+function press(direction){
+    keys[direction]=true;
+}
+
+function releaseKey(direction){
+    keys[direction]=false;
+}
+
+
+/* ROAD */
+
+function drawRoad(){
+
+    ctx.fillStyle="#234a20";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.fillStyle="#292d35";
+
+    ctx.fillRect(
+        180,
+        0,
+        440,
+        canvas.height
+    );
+
+
+    ctx.fillStyle="#fff";
+
+    ctx.fillRect(
+        180,
+        0,
+        7,
+        canvas.height
+    );
+
+    ctx.fillRect(
+        613,
+        0,
+        7,
+        canvas.height
+    );
+
+
+    roadLine+=speed;
+
+    if(roadLine>110){
+        roadLine=0;
+    }
+
+
+    ctx.fillStyle="#eee";
+
+    for(
+        let y=-110+roadLine;
+        y<canvas.height;
+        y+=110
+    ){
+
+        ctx.fillRect(
+            325,
+            y,
+            7,
+            60
+        );
+
+        ctx.fillRect(
+            468,
+            y,
+            7,
+            60
+        );
+
+    }
+
+}
+
+
+/* CAR */
+
+function drawCar(x,y,w,h,color,isPlayer){
+
+    ctx.fillStyle="#0009";
+
+    ctx.fillRect(
+        x+5,
+        y+7,
+        w,
+        h
+    );
+
+
+    ctx.fillStyle=color;
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        x,
+        y,
+        w,
+        h,
+        10
+    );
+
+    ctx.fill();
+
+
+    ctx.fillStyle="#06131c";
+
+    ctx.fillRect(
+        x+8,
+        y+12,
+        w-16,
+        24
+    );
+
+    ctx.fillRect(
+        x+8,
+        y+h-34,
+        w-16,
+        18
+    );
+
+
+    ctx.fillStyle="#050505";
+
+    ctx.fillRect(
+        x-5,
+        y+15,
+        7,
+        23
+    );
+
+    ctx.fillRect(
+        x+w-2,
+        y+15,
+        7,
+        23
+    );
+
+    ctx.fillRect(
+        x-5,
+        y+h-38,
+        7,
+        23
+    );
+
+    ctx.fillRect(
+        x+w-2,
+        y+h-38,
+        7,
+        23
+    );
+
+
+    if(isPlayer){
+
+        ctx.fillStyle="#fff";
+
+        ctx.font="bold 8px Arial";
+
+        ctx.textAlign="center";
+
+        ctx.fillText(
+            "CORVEXA",
+            x+w/2,
+            y+h/2
+        );
+
+    }
+
+}
+
+
+/* ENEMY */
+
+function createEnemy(){
+
+    const lanes=[
+        220,
+        292,
+        365,
+        438,
+        510
+    ];
+
+    const colors=[
+        "#ff453a",
+        "#ffd60a",
+        "#bf5af2",
+        "#32d74b",
+        "#ff9f0a"
+    ];
+
+
+    enemies.push({
+
+        x:
+            lanes[
+                Math.floor(
+                    Math.random()*lanes.length
+                )
+            ],
+
+        y:-100,
+
+        w:50,
+
+        h:80,
+
+        speed:
+            speed+
+            Math.random()*2,
+
+        color:
+            colors[
+                Math.floor(
+                    Math.random()*colors.length
+                )
+            ]
+
+    });
+
+}
+
+
+/* COLLISION */
+
+function collision(a,b){
+
+    return(
+        a.x<b.x+b.w &&
+        a.x+a.w>b.x &&
+        a.y<b.y+b.h &&
+        a.y+a.h>b.y
+    );
+
+}
+
+
+/* UPDATE */
+
+function updateGame(){
+
+    if(keys.left) player.x-=7;
+    if(keys.right) player.x+=7;
+    if(keys.up) player.y-=6;
+    if(keys.down) player.y+=6;
+
+
+    if(player.x<195) player.x=195;
+
+    if(player.x+player.w>605)
+        player.x=605-player.w;
+
+    if(player.y<20)
+        player.y=20;
+
+    if(player.y+player.h>480)
+        player.y=480-player.h;
+
+
+    spawnTimer++;
+
+
+    if(
+        spawnTimer>
+        Math.max(28,75-speed*4)
+    ){
+
+        createEnemy();
+
+        spawnTimer=0;
+
+    }
+
+
+    for(
+        let i=enemies.length-1;
+        i>=0;
+        i--
+    ){
+
+        const enemy=enemies[i];
+
+        enemy.y+=enemy.speed;
+
+
+        if(collision(player,enemy)){
+
+            endGame();
+
+            return;
+
+        }
+
+
+        if(enemy.y>canvas.height+100){
+
+            enemies.splice(i,1);
+
+            score++;
+
+
+            if(
+                score>0 &&
+                score%10===0
+            ){
+
+                speed+=0.4;
+
+            }
+
+        }
+
+    }
+
+}
+
+
+/* DRAW */
+
+function drawGame(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    drawRoad();
+
+
+    enemies.forEach(function(enemy){
+
+        drawCar(
+            enemy.x,
+            enemy.y,
+            enemy.w,
+            enemy.h,
+            enemy.color,
+            false
+        );
+
+    });
+
+
+    drawCar(
+        player.x,
+        player.y,
+        player.w,
+        player.h,
+        "#00e5ff",
+        true
+    );
+
+
+    document.getElementById("score").textContent=score;
+
+    document.getElementById("best").textContent=best;
+
+    document.getElementById("speedText").textContent=
+        speed.toFixed(1);
+
+}
+
+
+/* LOOP */
+
+function gameLoop(){
+
+    if(
+        !gameRunning ||
+        gamePaused
+    ){
+
+        return;
+
+    }
+
+
+    updateGame();
+
+    drawGame();
+
+
+    animationFrame=
+        requestAnimationFrame(
+            gameLoop
+        );
+
+}
+
+
+/* START */
+
+function startGame(){
+
+    if(gameOver){
+        resetGame();
+    }
+
+    if(gameRunning){
+        return;
+    }
+
+    gameRunning=true;
+    gamePaused=false;
+
+    gameLoop();
+
+}
+
+
+/* PAUSE */
+
+function pauseGame(){
+
+    if(
+        !gameRunning ||
+        gameOver
+    ){
+        return;
+    }
+
+    gamePaused=!gamePaused;
+
+    if(!gamePaused){
+        gameLoop();
+    }
+
+}
+
+
+/* RESET */
+
+function resetGame(){
+
+    cancelAnimationFrame(animationFrame);
+
+    gameRunning=false;
+    gamePaused=false;
+    gameOver=false;
+
+    score=0;
+    speed=5;
+    spawnTimer=0;
+    roadLine=0;
+
+    enemies=[];
+
+    player.x=375;
+    player.y=390;
+
+    drawGame();
+
+}
+
+
+/* GAME OVER */
+
+function endGame(){
+
+    gameRunning=false;
+    gameOver=true;
+
+    cancelAnimationFrame(animationFrame);
+
+
+    if(score>best){
+
+        best=score;
+
+        localStorage.setItem(
+            "corvexaBest",
+            best
+        );
+
+    }
+
+
+    drawGame();
+
+
+    ctx.fillStyle="#000d";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.textAlign="center";
+
+
+    ctx.fillStyle="#00e5ff";
+
+    ctx.font="bold 48px Arial";
+
+    ctx.fillText(
+        "GAME OVER",
+        canvas.width/2,
+        220
+    );
+
+
+    ctx.fillStyle="#fff";
+
+    ctx.font="bold 23px Arial";
+
+    ctx.fillText(
+        "SCORE: "+score,
+        canvas.width/2,
+        265
+    );
+
+
+    ctx.font="16px Arial";
+
+    ctx.fillText(
+        "Press RESTART to play again",
+        canvas.width/2,
+        300
+    );
+
+}
+
+
+/* STOP */
+
+function stopGame(){
+
+    gameRunning=false;
+
+    cancelAnimationFrame(animationFrame);
+
+}
+
+
+/* INITIAL */
+
+resetGame();
+
+</script>
+
+</body>
+</html>
